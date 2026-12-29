@@ -2,7 +2,6 @@
   "domain": "vidon_remote",
   "name": "VIDON player",
   "codeowners": ["@carlosxing"],
-  "categories": ["media_player"],
   "config_flow": true,
   "documentation": "https://github.com/carlosxing/ha-vidon-remote",
   "integration_type": "device",
