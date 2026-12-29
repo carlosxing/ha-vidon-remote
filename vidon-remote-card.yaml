@@ -1,0 +1,10 @@
+﻿# 安装：把 ZIP 中的 custom_components 和 www 合并复制到目标 HA 配置目录（通常为 /config）。
+# 已装旧版时请先备份同名集成目录和遥控卡脚本，再覆盖。
+# 重启 HA 后，在“设置 → 设备与服务 → 添加集成”搜索“威动播放器”。
+# 填播放器自己的 IP、控制端口（通常 TCP 33080）和实体前缀；每台播放器使用不同前缀。
+# 在“设置 → 仪表盘 → 资源”添加：/local/vidon_remote/vidon-remote-card.js?v=vol-label-8，类型选 JavaScript 模块。
+# 在可编辑仪表盘新增手动卡片：
+type: custom:vidon-remote-card
+name: 威动播放器
+entity_prefix: vidon_player
+# 同一台播放器换 IP 用集成条目的“重新配置”，不要改本卡 YAML。

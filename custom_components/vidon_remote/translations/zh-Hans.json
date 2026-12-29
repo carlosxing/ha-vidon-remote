@@ -1,0 +1,317 @@
+{
+  "title": "威动播放器",
+  "config": {
+    "step": {
+      "user": {
+        "title": "连接威动播放器",
+        "description": "给这台播放器起个名字、设置实体 ID 前缀，再填写 IP 地址与 TCP 控制端口。",
+        "data": {
+          "name": "设备名称",
+          "host": "主机地址",
+          "port": "端口",
+          "entity_prefix": "实体 ID 前缀"
+        },
+        "data_description": {
+          "name": "用于在 Home Assistant 中区分多台播放器。",
+          "host": "威动播放器的 IP 地址或主机名。",
+          "port": "TCP 控制端口，通常为 33080。",
+          "entity_prefix": "只能用小写字母、数字和下划线，用于生成稳定实体 ID（如 remote.vidon_player）。多台设备请填不同的前缀。"
+        }
+      },
+      "reconfigure": {
+        "title": "更新连接",
+        "description": "修改名称或地址，不会重建实体，也不会改变实体 ID。",
+        "data": {
+          "name": "设备名称",
+          "host": "主机地址",
+          "port": "端口"
+        },
+        "data_description": {
+          "name": "用于在 Home Assistant 中区分多台播放器。",
+          "host": "威动播放器的 IP 地址或主机名。",
+          "port": "TCP 控制端口，通常为 33080。"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "连接失败。请确认播放器已开机并已开启网络控制。",
+      "unknown": "发生未知错误，请查看 Home Assistant 日志。"
+    },
+    "abort": {
+      "already_configured": "该播放器已添加。",
+      "reconfigure_successful": "连接已更新。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "威动播放器选项",
+        "description": "调整轮询、遥控器快捷键事件，以及可切换的播放器列表。",
+        "data": {
+          "scan_interval": "状态轮询间隔",
+          "timeout": "命令超时",
+          "enable_push_events": "遥控器快捷键触发事件",
+          "targets": "其他播放器"
+        },
+        "data_description": {
+          "scan_interval": "每隔多少秒查询一次电源与播放状态。",
+          "timeout": "等待 TCP 响应的秒数。",
+          "enable_push_events": "按下 2.4G 遥控器快捷键时触发 vidon_remote_custom_key 事件。",
+          "targets": "每行一条，格式为 名称=IP[:端口]，例如：客厅=192.168.50.135。填好后会出现在「控制目标」下拉框中。"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "down": {
+        "name": "下"
+      },
+      "left": {
+        "name": "左"
+      },
+      "mute_off": {
+        "name": "静音关"
+      },
+      "mute_on": {
+        "name": "静音开"
+      },
+      "mute_toggle": {
+        "name": "静音切换"
+      },
+      "ok": {
+        "name": "确认"
+      },
+      "pause": {
+        "name": "暂停"
+      },
+      "play": {
+        "name": "播放"
+      },
+      "right": {
+        "name": "右"
+      },
+      "skip_fwd": {
+        "name": "下一曲"
+      },
+      "skip_rev": {
+        "name": "上一曲"
+      },
+      "stop": {
+        "name": "停止"
+      },
+      "up": {
+        "name": "上"
+      },
+      "volume_down": {
+        "name": "音量减"
+      },
+      "volume_up": {
+        "name": "音量加"
+      },
+      "home": {
+        "name": "主页"
+      },
+      "back": {
+        "name": "返回"
+      },
+      "menu": {
+        "name": "菜单"
+      },
+      "info": {
+        "name": "信息"
+      },
+      "subtitle": {
+        "name": "字幕"
+      },
+      "audio": {
+        "name": "音轨"
+      },
+      "ratio": {
+        "name": "画面比例"
+      },
+      "resolution": {
+        "name": "输出分辨率"
+      },
+      "setup": {
+        "name": "设置"
+      },
+      "del": {
+        "name": "删除"
+      },
+      "red": {
+        "name": "红键"
+      },
+      "green": {
+        "name": "绿键"
+      },
+      "yellow": {
+        "name": "黄键"
+      },
+      "blue": {
+        "name": "蓝键"
+      },
+      "dot": {
+        "name": "点"
+      },
+      "ktv": {
+        "name": "KTV"
+      },
+      "music": {
+        "name": "音乐"
+      },
+      "movie": {
+        "name": "电影"
+      },
+      "custom1": {
+        "name": "自定义 1"
+      },
+      "custom2": {
+        "name": "自定义 2"
+      },
+      "custom3": {
+        "name": "自定义 3"
+      },
+      "light": {
+        "name": "灯光"
+      },
+      "room_off": {
+        "name": "离场"
+      },
+      "reboot": {
+        "name": "重启"
+      },
+      "power_toggle": {
+        "name": "电源切换"
+      },
+      "power_on": {
+        "name": "开机"
+      },
+      "stand_by": {
+        "name": "待机"
+      },
+      "start_left": {
+        "name": "长按左"
+      },
+      "stop_left": {
+        "name": "松开左"
+      },
+      "start_right": {
+        "name": "长按右"
+      },
+      "stop_right": {
+        "name": "松开右"
+      },
+      "start_up": {
+        "name": "长按上"
+      },
+      "stop_up": {
+        "name": "松开上"
+      },
+      "start_down": {
+        "name": "长按下"
+      },
+      "stop_down": {
+        "name": "松开下"
+      },
+      "number_0": {
+        "name": "数字 0"
+      },
+      "number_1": {
+        "name": "数字 1"
+      },
+      "number_2": {
+        "name": "数字 2"
+      },
+      "number_3": {
+        "name": "数字 3"
+      },
+      "number_4": {
+        "name": "数字 4"
+      },
+      "number_5": {
+        "name": "数字 5"
+      },
+      "number_6": {
+        "name": "数字 6"
+      },
+      "number_7": {
+        "name": "数字 7"
+      },
+      "number_8": {
+        "name": "数字 8"
+      },
+      "number_9": {
+        "name": "数字 9"
+      }
+    },
+    "select": {
+      "ratio": {
+        "name": "画面比例",
+        "state": {
+          "fullscreen": "全屏",
+          "original": "原始",
+          "widescreen_16_9": "16:9",
+          "standard_4_3": "4:3",
+          "scale": "等比缩放",
+          "cinemascope_2_35": "2.35:1",
+          "stretch": "上下拉伸"
+        }
+      },
+      "display": {
+        "name": "播放模式",
+        "state": {
+          "auto": "自动",
+          "3d": "3D",
+          "2d": "2D",
+          "2d_alt": "2D（备用）",
+          "sbs_to_3d": "左右格式转 3D",
+          "tab_to_3d": "上下格式转 3D",
+          "sbs_to_2d": "左右格式转 2D",
+          "tab_to_2d": "上下格式转 2D"
+        }
+      },
+      "target": {
+        "name": "控制目标"
+      }
+    },
+    "notify": {
+      "notify": {
+        "name": "屏幕消息"
+      }
+    },
+    "sensor": {
+      "media_title": {
+        "name": "当前影片"
+      },
+      "last_key": {
+        "name": "上次快捷键"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "向威动播放器发送命令失败。"
+    }
+  },
+  "services": {
+    "set_target": {
+      "name": "切换控制目标",
+      "description": "把当前集成指向局域网内另一台威动播放器，不会重建实体，也不会改变实体 ID。",
+      "fields": {
+        "host": {
+          "name": "主机地址",
+          "description": "要控制的威动播放器 IP 地址或主机名。"
+        },
+        "port": {
+          "name": "端口",
+          "description": "TCP 控制端口，通常为 33080。"
+        },
+        "entry_id": {
+          "name": "配置条目 ID",
+          "description": "只切换指定条目；留空则切换所有威动播放器条目。"
+        }
+      }
+    }
+  }
+}

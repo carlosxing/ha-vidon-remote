@@ -1,0 +1,5 @@
+﻿# 文件说明
+# custom_components/vidon_remote/  威动播放器集成
+# www/vidon_remote/vidon-remote-card.js  完整遥控器卡片（含 VOL 标识）
+# vidon-remote-card.yaml  手动卡片示例
+# 每台播放器请使用独立实体前缀；ZIP 不包含任何家庭设备 IP、令牌或现有仪表盘配置。

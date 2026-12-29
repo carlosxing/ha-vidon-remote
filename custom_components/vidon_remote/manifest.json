@@ -1,0 +1,11 @@
+{
+  "domain": "vidon_remote",
+  "name": "VIDON player",
+  "codeowners": ["@carlosxing"],
+  "config_flow": true,
+  "documentation": "https://github.com/carlosxing/ha-vidon-remote",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/carlosxing/ha-vidon-remote/issues",
+  "version": "2.2.0"
+}

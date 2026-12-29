@@ -1,0 +1,18 @@
+set_target:
+  fields:
+    host:
+      required: true
+      example: "192.168.50.135"
+      selector:
+        text:
+    port:
+      default: 33080
+      selector:
+        number:
+          min: 1
+          max: 65535
+          mode: box
+    entry_id:
+      example: "01JABCDEFGH"
+      selector:
+        text:

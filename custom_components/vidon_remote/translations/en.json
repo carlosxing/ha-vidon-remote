@@ -1,0 +1,317 @@
+{
+  "title": "VIDON player",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to a VIDON player",
+        "description": "Give this player a name and an entity id prefix, then enter its IP address and TCP control port.",
+        "data": {
+          "name": "Device name",
+          "host": "Host",
+          "port": "Port",
+          "entity_prefix": "Entity id prefix"
+        },
+        "data_description": {
+          "name": "Shown in Home Assistant so multiple players can be told apart.",
+          "host": "IP address or hostname of the VIDON player.",
+          "port": "TCP control port, usually 33080.",
+          "entity_prefix": "Lowercase letters, numbers and underscores only. Used to build stable entity ids such as remote.vidon_player. Give each player a different prefix."
+        }
+      },
+      "reconfigure": {
+        "title": "Update the connection",
+        "description": "Change the name or address without recreating entities and entity ids.",
+        "data": {
+          "name": "Device name",
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "name": "Shown in Home Assistant so multiple players can be told apart.",
+          "host": "IP address or hostname of the VIDON player.",
+          "port": "TCP control port, usually 33080."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect. Make sure the player is powered on and network control is enabled.",
+      "unknown": "Unexpected error. Check the Home Assistant log for details."
+    },
+    "abort": {
+      "already_configured": "This player is already configured.",
+      "reconfigure_successful": "Connection updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "VIDON player options",
+        "description": "Tune polling, remote shortcut events and the players you can switch between.",
+        "data": {
+          "scan_interval": "Status polling interval",
+          "timeout": "Command timeout",
+          "enable_push_events": "Fire events for remote shortcuts",
+          "targets": "Additional players"
+        },
+        "data_description": {
+          "scan_interval": "How often to query power and playback state, in seconds.",
+          "timeout": "Seconds to wait for a TCP response before giving up.",
+          "enable_push_events": "Fire vidon_remote_custom_key when a 2.4G shortcut key is pressed.",
+          "targets": "One per line as Name=IP[:port], for example: Living room=192.168.50.135. They appear in the Control target select."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "down": {
+        "name": "Down"
+      },
+      "left": {
+        "name": "Left"
+      },
+      "mute_off": {
+        "name": "Mute off"
+      },
+      "mute_on": {
+        "name": "Mute on"
+      },
+      "mute_toggle": {
+        "name": "Mute toggle"
+      },
+      "ok": {
+        "name": "OK"
+      },
+      "pause": {
+        "name": "Pause"
+      },
+      "play": {
+        "name": "Play"
+      },
+      "right": {
+        "name": "Right"
+      },
+      "skip_fwd": {
+        "name": "Next"
+      },
+      "skip_rev": {
+        "name": "Previous"
+      },
+      "stop": {
+        "name": "Stop"
+      },
+      "up": {
+        "name": "Up"
+      },
+      "volume_down": {
+        "name": "Volume down"
+      },
+      "volume_up": {
+        "name": "Volume up"
+      },
+      "home": {
+        "name": "Home"
+      },
+      "back": {
+        "name": "Back"
+      },
+      "menu": {
+        "name": "Menu"
+      },
+      "info": {
+        "name": "Info"
+      },
+      "subtitle": {
+        "name": "Subtitle"
+      },
+      "audio": {
+        "name": "Audio track"
+      },
+      "ratio": {
+        "name": "Aspect ratio"
+      },
+      "resolution": {
+        "name": "Output resolution"
+      },
+      "setup": {
+        "name": "Settings"
+      },
+      "del": {
+        "name": "Delete"
+      },
+      "red": {
+        "name": "Red key"
+      },
+      "green": {
+        "name": "Green key"
+      },
+      "yellow": {
+        "name": "Yellow key"
+      },
+      "blue": {
+        "name": "Blue key"
+      },
+      "dot": {
+        "name": "Dot"
+      },
+      "ktv": {
+        "name": "KTV"
+      },
+      "music": {
+        "name": "Music"
+      },
+      "movie": {
+        "name": "Movie"
+      },
+      "custom1": {
+        "name": "Custom 1"
+      },
+      "custom2": {
+        "name": "Custom 2"
+      },
+      "custom3": {
+        "name": "Custom 3"
+      },
+      "light": {
+        "name": "Light"
+      },
+      "room_off": {
+        "name": "Room off"
+      },
+      "reboot": {
+        "name": "Reboot"
+      },
+      "power_toggle": {
+        "name": "Power toggle"
+      },
+      "power_on": {
+        "name": "Power on"
+      },
+      "stand_by": {
+        "name": "Standby"
+      },
+      "start_left": {
+        "name": "Hold left"
+      },
+      "stop_left": {
+        "name": "Release left"
+      },
+      "start_right": {
+        "name": "Hold right"
+      },
+      "stop_right": {
+        "name": "Release right"
+      },
+      "start_up": {
+        "name": "Hold up"
+      },
+      "stop_up": {
+        "name": "Release up"
+      },
+      "start_down": {
+        "name": "Hold down"
+      },
+      "stop_down": {
+        "name": "Release down"
+      },
+      "number_0": {
+        "name": "Number 0"
+      },
+      "number_1": {
+        "name": "Number 1"
+      },
+      "number_2": {
+        "name": "Number 2"
+      },
+      "number_3": {
+        "name": "Number 3"
+      },
+      "number_4": {
+        "name": "Number 4"
+      },
+      "number_5": {
+        "name": "Number 5"
+      },
+      "number_6": {
+        "name": "Number 6"
+      },
+      "number_7": {
+        "name": "Number 7"
+      },
+      "number_8": {
+        "name": "Number 8"
+      },
+      "number_9": {
+        "name": "Number 9"
+      }
+    },
+    "select": {
+      "ratio": {
+        "name": "Aspect ratio",
+        "state": {
+          "fullscreen": "Fullscreen",
+          "original": "Original",
+          "widescreen_16_9": "16:9",
+          "standard_4_3": "4:3",
+          "scale": "Fit to screen",
+          "cinemascope_2_35": "2.35:1",
+          "stretch": "Vertical stretch"
+        }
+      },
+      "display": {
+        "name": "Playback display mode",
+        "state": {
+          "auto": "Auto",
+          "3d": "3D",
+          "2d": "2D",
+          "2d_alt": "2D (alternate)",
+          "sbs_to_3d": "Side-by-side to 3D",
+          "tab_to_3d": "Top-and-bottom to 3D",
+          "sbs_to_2d": "Side-by-side to 2D",
+          "tab_to_2d": "Top-and-bottom to 2D"
+        }
+      },
+      "target": {
+        "name": "Control target"
+      }
+    },
+    "notify": {
+      "notify": {
+        "name": "On-screen message"
+      }
+    },
+    "sensor": {
+      "media_title": {
+        "name": "Current title"
+      },
+      "last_key": {
+        "name": "Last remote shortcut"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Failed to send the command to the VIDON player."
+    }
+  },
+  "services": {
+    "set_target": {
+      "name": "Switch control target",
+      "description": "Point this integration at another VIDON player on the LAN without recreating entities or changing entity ids.",
+      "fields": {
+        "host": {
+          "name": "Host",
+          "description": "IP address or hostname of the VIDON player to control."
+        },
+        "port": {
+          "name": "Port",
+          "description": "TCP control port, usually 33080."
+        },
+        "entry_id": {
+          "name": "Config entry id",
+          "description": "Only switch this entry. Omit to switch every VIDON player entry."
+        }
+      }
+    }
+  }
+}

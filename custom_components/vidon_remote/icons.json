@@ -1,0 +1,16 @@
+{
+  "entity": {
+    "select": {
+      "ratio": { "default": "mdi:aspect-ratio" },
+      "display": { "default": "mdi:monitor-screenshot" },
+      "target": { "default": "mdi:play-network-outline" }
+    },
+    "notify": {
+      "notify": { "default": "mdi:message-text-outline" }
+    },
+    "sensor": {
+      "media_title": { "default": "mdi:movie-open-outline" },
+      "last_key": { "default": "mdi:remote" }
+    }
+  }
+}
