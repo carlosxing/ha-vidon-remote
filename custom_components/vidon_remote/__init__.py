@@ -28,6 +28,9 @@ from .coordinator import VidonCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
+CONFIG_SCHEMA = cv.empty_config_schema
+
+
 PLATFORMS: list[str] = [
     "remote",
     "media_player",
